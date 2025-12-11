@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple FSAD App</title>
+</head>
+<body>
+  <h1>Simple Full Stack App</h1>
+
+  <input id="nameInput" type="text" placeholder="Enter your name">
+  <button onclick="sendData()">Submit</button>
+
+  <p id="response"></p>
+
+  <script>
+    function sendData() {
+      const name = document.getElementById("nameInput").value;
+
+      fetch("http://localhost:3000/api/hello", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: name })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("response").innerText = data.message;
+      });
+    }
+  </script>
+</body>
+</html>
